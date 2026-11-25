@@ -14,16 +14,16 @@ const currentPath = Astro.url.pathname;
 <!-- Header sólido: fondo crema siempre → contraste AA garantizado sin necesidad de scrim -->
 <header class="sticky top-0 z-40 bg-cream border-b border-sand" role="banner">
   <div class="container-b8">
-    <div class="flex items-center justify-between h-16 lg:h-20">
+    <div class="flex items-center justify-between h-[4.5rem] lg:h-24">
 
       <!-- Logo -->
       <a href={withBase('/')} aria-label={`${SITE.name} — página de inicio`} class="flex items-center shrink-0">
         <img
           src={withBase('/marca/logo-beta8-horizontal.png')}
           alt={SITE.name}
-          width="504"
-          height="120"
-          class="h-9 lg:h-11 w-auto"
+          width="767"
+          height="168"
+          class="h-11 lg:h-16 w-auto"
         />
       </a>
 
@@ -105,9 +105,9 @@ const currentPath = Astro.url.pathname;
   class="fixed inset-0 z-50 bg-cream flex flex-col translate-x-full transition-transform duration-300 ease-out lg:hidden"
 >
   <!-- Cabecera del panel mobile -->
-  <div class="flex items-center justify-between h-16 px-5 border-b border-sand shrink-0">
+  <div class="flex items-center justify-between h-[4.5rem] px-5 border-b border-sand shrink-0">
     <a href={withBase('/')} aria-label={`${SITE.name} — inicio`} class="flex items-center">
-      <img src={withBase('/marca/logo-beta8-horizontal.png')} alt={SITE.name} width="504" height="120" class="h-9 w-auto" />
+      <img src={withBase('/marca/logo-beta8-horizontal.png')} alt={SITE.name} width="767" height="168" class="h-11 w-auto" />
     </a>
     <button
       id="menu-close"

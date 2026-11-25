@@ -24,6 +24,8 @@ const schema = {
   },
   knowsAbout: [
     'Terapia Cognitivo-Conductual',
+    'Terapia de Aceptación y Compromiso',
+    'Terapias de tercera generación',
     'Psicología Clínica',
     'TDAH',
     'Trastorno del Espectro Autista',
@@ -32,20 +34,17 @@ const schema = {
   ],
 };
 
-const formacion: { titulo: string; descripcion?: string }[] = [
+const formacion: { titulo: string; centro?: string; descripcion?: string }[] = [
+  { titulo: 'Grado en Psicología', centro: 'Universidad de Valencia' },
+  { titulo: 'Máster en Psicología General Sanitaria', centro: 'Universidad Europea de Valencia' },
+  { titulo: 'Máster en Psicología Clínica', centro: 'Centro de Terapia de Conducta de Valencia' },
+  { titulo: 'Experto Universitario en Psicología Jurídica y Forense', centro: 'Universidad de Valencia' },
   {
-    titulo: 'Máster en Psicología General Sanitaria',
-  },
-  {
-    titulo: 'Máster en Terapia Clínica por el Centro de Terapia de Conducta (CETECOVA)',
-  },
-  {
-    titulo: 'Experto Universitario en Psicología Jurídica y Forense',
-  },
-  {
-    titulo: 'Formación especializada en Psicología Deportiva',
+    titulo: 'Formación complementaria en Psicología Deportiva',
     descripcion: 'Un ámbito que me ha permitido profundizar en aspectos como la motivación, la disciplina, la resiliencia y el rendimiento humano.',
   },
+  { titulo: 'Formación en altas capacidades y doble excepcionalidad cognitiva' },
+  { titulo: 'Formación complementaria en neurodesarrollo y neurodivergencia (TDAH y TEA)' },
 ];
 
 ---
@@ -153,7 +152,7 @@ const formacion: { titulo: string; descripcion?: string }[] = [
             Entiendo que ejercer como psicólogo sanitario implica una responsabilidad que va más allá de la consulta. La investigación avanza continuamente y considero imprescindible mantener una formación constante para ofrecer intervenciones actualizadas, eficaces y basadas en la mejor evidencia científica disponible.
           </p>
           <p>
-            Mi formación incluye el Máster en Psicología General Sanitaria, un Máster en Terapia Clínica por el Centro de Terapia de Conducta (CETECOVA), formación como Experto Universitario en Psicología Jurídica y Forense y formación especializada en Psicología Deportiva, un ámbito que me ha permitido profundizar en aspectos como la motivación, la disciplina, la resiliencia y el rendimiento humano.
+            Soy graduado en Psicología por la Universidad de Valencia y cuento con el Máster en Psicología General Sanitaria por la Universidad Europea de Valencia, el Máster en Psicología Clínica por el Centro de Terapia de Conducta de Valencia y el título de Experto Universitario en Psicología Jurídica y Forense por la Universidad de Valencia. Además, tengo formación complementaria en psicología deportiva, en altas capacidades y doble excepcionalidad cognitiva, y en neurodesarrollo y neurodivergencia (TDAH y TEA).
           </p>
           <p>
             Más allá de la formación académica, hay un principio que guía mi manera de entender la terapia: las personas pueden aprender nuevas formas de afrontar sus dificultades cuando comprenden cómo funcionan sus pensamientos, emociones y comportamientos. Mi objetivo no es ofrecer respuestas prefabricadas, sino ayudarte a comprender lo que te ocurre y dotarte de herramientas prácticas que puedas aplicar en tu vida diaria con autonomía y confianza.
@@ -174,7 +173,7 @@ const formacion: { titulo: string; descripcion?: string }[] = [
     <div class="container-b8 section-py">
       <div class="max-w-3xl mx-auto">
         <h2 id="formacion-heading" class="font-serif text-bark text-3xl sm:text-4xl font-medium leading-tight mb-10">
-          Titulaciones y especialización
+          Formación académica y complementaria
         </h2>
 
         <ul class="space-y-4" aria-label="Formación académica de Santiago Navarro">
@@ -186,9 +185,12 @@ const formacion: { titulo: string; descripcion?: string }[] = [
                 </svg>
               </div>
               <div>
-                <h3 class="font-serif text-bark font-medium text-base leading-snug" class:list={[item.descripcion ? 'mb-1' : '']}>
+                <h3 class="font-serif text-bark font-medium text-base leading-snug">
                   {item.titulo}
                 </h3>
+                {item.centro && (
+                  <p class="text-forest text-sm font-sans font-medium mt-0.5">{item.centro}</p>
+                )}
                 {item.descripcion && (
                   <p class="text-clay text-sm leading-relaxed mt-1">{item.descripcion}</p>
                 )}
@@ -207,11 +209,16 @@ const formacion: { titulo: string; descripcion?: string }[] = [
         <h2 id="como-trabajo-heading" class="font-serif text-bark text-3xl sm:text-4xl font-medium leading-tight mb-8">
           Cómo trabajo
         </h2>
+        <p class="text-earth text-base sm:text-lg leading-relaxed mb-8">
+          Mi forma de trabajar se basa principalmente en la <strong class="font-semibold text-bark">Terapia Cognitivo-Conductual (TCC)</strong>, incorporando también herramientas de otros enfoques, como las terapias de tercera generación y la Terapia de Aceptación y Compromiso (ACT). Me gusta adaptar cada intervención a la persona, utilizando estrategias prácticas y respaldadas por la evidencia científica para ayudarle a conseguir sus objetivos y mejorar su bienestar.
+        </p>
         <ul class="flex flex-wrap gap-3" role="list" aria-label="Principios de trabajo de Santiago Navarro">
           {[
-            'Terapia Cognitivo-Conductual',
+            'Terapia Cognitivo-Conductual (TCC)',
+            'Terapias de tercera generación',
+            'Terapia de Aceptación y Compromiso (ACT)',
             'Intervención individualizada',
-            'Formación constante',
+            'Basada en la evidencia científica',
             'Trato cercano, claro y humano',
           ].map((etiqueta) => (
             <li
