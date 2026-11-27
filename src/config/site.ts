@@ -23,17 +23,19 @@ export const SITE = {
     'Beta 8 Center, centro de psicología en Valencia. Terapia individual, infanto-juvenil, online, neurodivergencia (TDAH, TEA y altas capacidades) y orientación familiar. Atención presencial y online con cita previa.',
 
   // Contacto — variables fáciles de actualizar
-  phone: '+34 679 410 618', // [temporal/personal; se actualizará con el nº definitivo del centro]
-  phoneRaw: '+34679410618',
-  email: 'Beta8center@gmail.com',
+  phone: '+34 611 694 648', // teléfono y WhatsApp del centro
+  phoneRaw: '+34611694648',
+  email: 'beta8center@gmail.com',
   whatsappMsg: 'Hola%2C%20me%20gustar%C3%ADa%20pedir%20m%C3%A1s%20informaci%C3%B3n.',
 
   // Sede
   address: 'C/ Gandía 10',
   city: 'Valencia',
-  postalCode: '[PENDIENTE]',
   addressFull: 'C/ Gandía 10, Valencia',
-  addressNote: 'Local en reforma — apertura prevista ~septiembre 2026',
+  localFoto: withBase('/fotos/local-beta8-900.webp'),
+  localFoto600: withBase('/fotos/local-beta8-600.webp'),
+  localFotoAlt:
+    'Fachada del centro Beta 8 Psicología en la calle Gandía de Valencia, con el rótulo de servicios junto a la puerta',
   mapsEmbedSrc:
     'https://maps.google.com/maps?q=Calle+Gandia+10+Valencia+Spain&t=&z=16&ie=UTF8&iwloc=&output=embed',
   mapsLink: 'https://maps.google.com/?q=C%2F+Gand%C3%ADa+10%2C+Valencia%2C+Espa%C3%B1a',
@@ -44,10 +46,12 @@ export const SITE = {
   logo: withBase('/marca/logo-beta8-principal.png'),
   photo: withBase('/fotos/santiago-navarro-retrato-900.webp'),
 
-  // Legal (identidad fiscal — PENDIENTE revisión profesional)
-  fiscalName: '[PENDIENTE: nombre o razón social]',
-  nif: '[PENDIENTE: NIF/CIF]',
-  fiscalAddress: '[PENDIENTE: domicilio fiscal]',
+  // Legal — titular: persona física (sin NIF publicado, a petición del cliente)
+  fiscalName: 'Santiago Navarro Zamora',
+  fiscalAddress: 'C/ Gandía 10, Valencia',
+
+  // Formulario de contacto — FormSubmit reenvía cada mensaje a este correo
+  formEndpoint: 'https://formsubmit.co/ajax/beta8center@gmail.com',
 
   // Precios
   priceSesion: 55,

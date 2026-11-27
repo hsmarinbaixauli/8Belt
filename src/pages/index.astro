@@ -6,7 +6,6 @@ import Sintomas from '../components/sections/Sintomas.astro';
 import ServiciosGrid from '../components/sections/ServiciosGrid.astro';
 import ComoTrabajo from '../components/sections/ComoTrabajo.astro';
 import ProcesoTerapeutico from '../components/sections/ProcesoTerapeutico.astro';
-import Testimonios from '../components/sections/Testimonios.astro';
 import CTAFinal from '../components/sections/CTAFinal.astro';
 import { SITE, SERVICIOS } from '../config/site';
 
@@ -75,7 +74,7 @@ const schema = {
   <!-- §1 Hero: el centro (Beta 8 Center) + frase de comienzo + CTA -->
   <Hero />
 
-  <!-- §2 "¿Te sientes identificado?" — síntomas [PENDIENTE: listado del cliente] -->
+  <!-- §2 "¿Te sientes identificado/a con algo de esto?" — listado definitivo del cliente -->
   <Sintomas />
 
   <!-- §3 Servicios del centro (resumen con enlace a /servicios) -->
@@ -90,8 +89,8 @@ const schema = {
   <!-- §5b Tu proceso terapéutico: evaluación → intervención → seguimiento -->
   <ProcesoTerapeutico />
 
-  <!-- §6 Testimonios — sección preparada, sin reseñas inventadas [PENDIENTE] -->
-  <Testimonios />
+  <!-- Testimonios: oculto hasta tener reseñas reales. Para reactivarlo, importar
+       ../components/sections/Testimonios.astro y colocar <Testimonios /> aquí. -->
 
   <!-- §7 CTA final limpio: lema + botón (sin precios) -->
   <CTAFinal />

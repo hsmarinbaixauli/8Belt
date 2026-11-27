@@ -21,14 +21,6 @@ import { SITE, withBase } from '../config/site';
         </ol>
       </nav>
 
-      <!-- Aviso plantilla -->
-      <div class="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-xl" role="note">
-        <p class="text-amber-800 text-sm font-sans leading-relaxed">
-          <span class="badge-pending mr-1">Plantilla</span>
-          Este texto es una plantilla. Los datos marcados como <strong>[PENDIENTE]</strong> deben completarse con la información real antes de publicar. Los datos de salud constituyen categoría especial bajo el RGPD — se recomienda revisión por un profesional legal o DPO.
-        </p>
-      </div>
-
       <div class="max-w-3xl">
         <h1 class="font-serif text-bark text-4xl font-medium leading-tight mb-10">Política de privacidad</h1>
 
@@ -37,9 +29,10 @@ import { SITE, withBase } from '../config/site';
           <div>
             <h2 class="font-serif text-bark text-xl font-medium mb-3">1. Responsable del tratamiento</h2>
             <ul class="space-y-1 text-sm">
-              <li><strong>Nombre / Razón social:</strong> <span class="badge-pending">{SITE.fiscalName}</span></li>
-              <li><strong>NIF / CIF:</strong> <span class="badge-pending">{SITE.nif}</span></li>
-              <li><strong>Domicilio:</strong> <span class="badge-pending">{SITE.fiscalAddress}</span></li>
+              <li><strong>Responsable:</strong> {SITE.fiscalName} ({SITE.credential}, colegiado nº {SITE.colegiadoNum})</li>
+              <li><strong>Nombre comercial:</strong> {SITE.name}</li>
+              <li><strong>Domicilio:</strong> {SITE.fiscalAddress}</li>
+              <li><strong>Teléfono:</strong> {SITE.phone}</li>
               <li><strong>Email:</strong> <a href={`mailto:${SITE.email}`} class="text-forest hover:underline">{SITE.email}</a></li>
             </ul>
           </div>
@@ -76,7 +69,7 @@ import { SITE, withBase } from '../config/site';
           <div>
             <h2 class="font-serif text-bark text-xl font-medium mb-3">5. Destinatarios</h2>
             <p>
-              No se cederán datos personales a terceros salvo obligación legal. Los proveedores de servicios tecnológicos (hosting, email) pueden acceder a los datos como encargados del tratamiento, bajo las garantías establecidas en el RGPD.
+              No se cederán datos personales a terceros salvo obligación legal. Los proveedores de servicios tecnológicos (alojamiento web y envío del formulario de contacto, que se realiza a través del servicio FormSubmit para hacernos llegar el mensaje por correo electrónico) pueden acceder a los datos como encargados del tratamiento, bajo las garantías establecidas en el RGPD.
             </p>
           </div>
 
