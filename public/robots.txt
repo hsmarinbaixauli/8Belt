@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# [PENDIENTE: actualizar con el dominio definitivo]
-Sitemap: https://beta8center.es/sitemap-index.xml
+Sitemap: https://beta8center.com/sitemap-index.xml

@@ -204,12 +204,12 @@ const iconos: Record<string, string> = {
             aria-label="Formulario de contacto"
             data-endpoint={SITE.formEndpoint}
           >
-            <!-- Campos de configuración de FormSubmit -->
-            <input type="hidden" name="_subject" value="Nuevo mensaje desde la web de Beta 8 Center" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
+            <!-- Campos de configuración de Web3Forms -->
+            <input type="hidden" name="access_key" value={SITE.formAccessKey} />
+            <input type="hidden" name="subject" value="Nuevo mensaje desde la web de Beta 8 Center" />
+            <input type="hidden" name="from_name" value="Web Beta 8 Center" />
             <!-- Campo trampa antispam: debe quedar vacío (invisible para personas) -->
-            <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hidden" style="display:none" aria-hidden="true" />
 
             <!-- Nombre -->
             <div>
@@ -342,9 +342,9 @@ const iconos: Record<string, string> = {
     const nombre = String(data.get('Nombre') ?? '').trim();
     const email = String(data.get('Email') ?? '').trim();
     // Asunto con el nombre de quien escribe
-    if (nombre) data.set('_subject', `Nuevo mensaje de ${nombre} · Web Beta 8 Center`);
+    if (nombre) data.set('subject', `Nuevo mensaje de ${nombre} · Web Beta 8 Center`);
     // Al pulsar "Responder" en el correo, la respuesta va a quien escribió
-    if (email) data.set('_replyto', email);
+    if (email) data.set('replyto', email);
     // El teléfono es opcional: si está vacío no aparece en el correo
     if (!String(data.get('Teléfono') ?? '').trim()) data.delete('Teléfono');
     return data;
@@ -365,8 +365,8 @@ const iconos: Record<string, string> = {
     submitLabel.textContent = 'Enviando…';
     if (status) { status.className = ''; status.textContent = ''; }
 
-    // FormSubmit a veces tarda 1-2 minutos en responder aunque el envío salga bien.
-    // A los 10 s avisamos de que siga esperando; solo cortamos pasados 4 minutos.
+    // Web3Forms suele responder en 1-2 s. Si una conexión lenta lo retrasa,
+    // a los 10 s avisamos de que siga esperando; solo cortamos pasados 4 minutos.
     const slowNotice = window.setTimeout(() => {
       if (!status) return;
       status.className = 'text-sm font-sans leading-relaxed p-4 rounded-xl border border-forest/20 bg-forest/5 text-forest-dark';
@@ -384,7 +384,7 @@ const iconos: Record<string, string> = {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success === 'false' || data.success === false) {
-        console.error('[contacto] FormSubmit respondió con error', res.status, data);
+        console.error('[contacto] Web3Forms respondió con error', res.status, data);
         throw new Error('send-failed');
       }
       form.reset();

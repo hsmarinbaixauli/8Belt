@@ -29,6 +29,9 @@ jobs:
         run: npm install
       - name: Build
         run: npm run build
+        env:
+          SITE_URL: https://hsmarinbaixauli.github.io
+          BASE_PATH: /8Belt
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

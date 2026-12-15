@@ -41,7 +41,8 @@ export const SITE = {
   mapsLink: 'https://maps.google.com/?q=C%2F+Gand%C3%ADa+10%2C+Valencia%2C+Espa%C3%B1a',
 
   // SEO / Open Graph
-  url: 'https://hsmarinbaixauli.github.io/8Belt',
+  // URL pública de la web: sale de `site` + `base` en astro.config.mjs (sin barra final)
+  url: new URL(import.meta.env.BASE_URL, import.meta.env.SITE).href.replace(/\/$/, ''),
   ogImage: withBase('/og-beta8.jpg'),
   logo: withBase('/marca/logo-beta8-principal.png'),
   photo: withBase('/fotos/santiago-navarro-retrato-900.webp'),
@@ -50,8 +51,10 @@ export const SITE = {
   fiscalName: 'Santiago Navarro Zamora',
   fiscalAddress: 'C/ Gandía 10, Valencia',
 
-  // Formulario de contacto — FormSubmit reenvía cada mensaje a este correo
-  formEndpoint: 'https://formsubmit.co/ajax/beta8center@gmail.com',
+  // Formulario de contacto — Web3Forms reenvía cada mensaje a beta8center@gmail.com
+  // (la clave es pública por diseño: solo sirve para enviar a ese correo)
+  formEndpoint: 'https://api.web3forms.com/submit',
+  formAccessKey: 'a63c5b38-3dc9-4507-907e-694c002428a9',
 
   // Precios
   priceSesion: 55,
