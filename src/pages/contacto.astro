@@ -350,9 +350,15 @@ const iconos: Record<string, string> = {
     submitLabel.textContent = 'Enviando…';
     if (status) { status.className = ''; status.textContent = ''; }
 
-    // Si FormSubmit no responde en 25 s, cortamos la espera para no dejar el botón bloqueado
+    // FormSubmit a veces tarda 1-2 minutos en responder aunque el envío salga bien.
+    // A los 10 s avisamos de que siga esperando; solo cortamos pasados 4 minutos.
+    const slowNotice = window.setTimeout(() => {
+      if (!status) return;
+      status.className = 'text-sm font-sans leading-relaxed p-4 rounded-xl border border-forest/20 bg-forest/5 text-forest-dark';
+      status.textContent = 'Estamos enviando tu mensaje. Puede tardar hasta un par de minutos: no cierres la página.';
+    }, 10000);
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 25000);
+    const timeout = window.setTimeout(() => controller.abort(), 240000);
 
     try {
       const res = await fetch(endpoint, {
@@ -376,6 +382,7 @@ const iconos: Record<string, string> = {
       );
     } finally {
       window.clearTimeout(timeout);
+      window.clearTimeout(slowNotice);
       submitBtn.disabled = false;
       submitLabel.textContent = 'Enviar mensaje';
     }
