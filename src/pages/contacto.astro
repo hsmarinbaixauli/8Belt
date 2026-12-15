@@ -350,24 +350,32 @@ const iconos: Record<string, string> = {
     submitLabel.textContent = 'Enviando…';
     if (status) { status.className = ''; status.textContent = ''; }
 
+    // Si FormSubmit no responde en 25 s, cortamos la espera para no dejar el botón bloqueado
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 25000);
+
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: new FormData(form),
+        signal: controller.signal,
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success === 'false' || data.success === false) {
+        console.error('[contacto] FormSubmit respondió con error', res.status, data);
         throw new Error('send-failed');
       }
       form.reset();
       showStatus(true, 'Mensaje enviado. Gracias por escribirnos: te responderemos lo antes posible.');
-    } catch {
+    } catch (err) {
+      console.error('[contacto] Error al enviar el formulario', err);
       showStatus(
         false,
         'No hemos podido enviar el mensaje. Inténtalo de nuevo o escríbenos por WhatsApp o a beta8center@gmail.com.'
       );
     } finally {
+      window.clearTimeout(timeout);
       submitBtn.disabled = false;
       submitLabel.textContent = 'Enviar mensaje';
     }
